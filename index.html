@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="book" style="width: 70%; margin: auto"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@zinejs/core@1.0.0/dist/index.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@zinejs/pdf@1.0.0/dist/index.umd.js"></script>
+    <script type="module">
+      import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.min.mjs";
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.worker.min.mjs";
+      globalThis.pdfjsLib = pdfjsLib;
+
+      new ZineJS.Zine(document.getElementById("book"), {
+        source: new ZineJS.PdfSource(
+          "https://pub-51206aca0d27421fbb512e9c27657bc3.r2.dev/Jelajahi%20IPS%20di%20Sekitar%20Kita%20(D)%20(reduced).pdf",
+        ),
+        // spreadMode: "single",
+      });
+    </script>
+  </body>
+</html>
